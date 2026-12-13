@@ -1,14 +1,23 @@
 /**
- * Task revised in accordance with the German grading system
- */
+ * * Task revised in accordance with the German grading system
+ **/
 
 import java.util.Arrays;
+
+private static class InvalidGradeException extends RuntimeException {
+    public InvalidGradeException(String message) {
+        super(message);
+    }
+}
+
+int total = 0;
 
 String numberOutOfRange = "Error: The number is out of range.";
 String notAnInteger = "Error: The input is not an integer.";
 String oneTry = "You have only one try left to correct your input.";
 String twoTries = "You have two tries left to correct your input.";
 String terminated = "GradeCalculator has been terminated.";
+
 
 void readGrades(int[] grades) {
     IO.println("Enter your grades: ");
@@ -19,7 +28,6 @@ void readGrades(int[] grades) {
 
 
 int sum(int[] grades) {
-    int total = 0;
     for (int grade : grades) {
         total += grade;
     }
@@ -31,15 +39,7 @@ double average(int[] grades) {
         return 0.0;
     }
 
-    int gradesSum = 0;
-    int index = grades.length - 1;
-
-    do {
-        gradesSum += grades[index];
-        index--;
-    } while (index >= 0);
-
-    return (double) gradesSum / grades.length;
+    return (double) total / grades.length;
 }
 
 int bestGrade(int[] arr) {
@@ -71,7 +71,7 @@ void main() {
 
             for (int grade : grades) {
                 if (grade < 1 || grade > 6) {
-                    throw new ArrayIndexOutOfBoundsException(numberOutOfRange);
+                    throw new InvalidGradeException(numberOutOfRange);
                 }
             }
             IO.println("Grades: " + Arrays.toString(grades));
@@ -80,11 +80,10 @@ void main() {
             IO.println("Best: " + bestGrade(grades));
             IO.println("Worst: " + worstGrade(grades));
             break;
-        } catch (ArrayIndexOutOfBoundsException | NumberFormatException e) {
+        } catch (InvalidGradeException | NumberFormatException e) {
             if (e instanceof NumberFormatException) {
                 IO.println(notAnInteger);
-            }
-            else {
+            } else {
                 IO.println(numberOutOfRange);
             }
             tries++;
