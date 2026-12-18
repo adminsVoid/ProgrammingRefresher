@@ -1,7 +1,12 @@
+import java.util.ArrayList;
+import java.util.List;
+
+
 public class FunnyDogs {
     private String name;
     private int age;
     private String barkingSound;
+
 
     FunnyDogs(String name, int age, String barkingSound) {
         this.name = name;
@@ -30,19 +35,22 @@ public class FunnyDogs {
     }
 
 
-
     void bark() {
         IO.println(this.name + "(" + this.age + ") barks \"" + this.barkingSound + "\".");
     }
 
     static void main() {
+        List<FunnyDogs> dogs = new ArrayList<>();
         FunnyDogs dog1 = new FunnyDogs("Peter", 7, "Gruff-Gruff");
         FunnyDogs dog2 = new FunnyDogs("Sunny", 3, "Wooooouuuuuuf");
         FunnyDogs dog3 = new FunnyDogs("Gandalf", 9, "Boooooof-pff");
+        dogs.add(dog1);
+        dogs.add(dog2);
+        dogs.add(dog3);
 
-        dog1.bark();
-        dog2.bark();
-        dog3.bark();
+        for (FunnyDogs dog : dogs) {
+            dog.bark();
+        }
 
         IO.println();
         IO.println("Getter-Test:");
@@ -61,7 +69,6 @@ public class FunnyDogs {
         dog3.setAge(10);
         dog3.setName("Sarlacc");
         IO.println("dog3, new name: " + dog3.getName() + ", new age: " + dog3.getAge());
-
 
 
     }
