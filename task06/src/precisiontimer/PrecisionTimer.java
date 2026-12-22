@@ -117,7 +117,7 @@ class PrecisionTimer extends Thread {
 
 
         }
-        
+
         pt.requestStop();
         pt.join();
 
